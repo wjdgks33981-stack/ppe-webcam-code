@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PPE 현장 실험 · 웹캠 탐지</title><link rel="stylesheet" href="app.css"><script src="webcam.js" defer></script>
+</head><body>
+<header class="top"><div class="brand"><span class="icon" aria-hidden="true">P</span>PPE 현장 실험</div><span>원본 웹캠</span></header>
+<main><div class="heading"><div><h1>웹캠 보호구 탐지</h1><p>화면에 보이는 사람, 안전모, 안전조끼를 원래 웹캠 모델로 찾습니다.</p></div></div>
+<section class="monitor" aria-label="웹캠 탐지">
+<div class="camera-panel"><div class="monitor-head"><strong id="source">카메라 화면</strong><span id="timing"></span></div>
+<div class="stage"><p id="empty">카메라를 켜거나 예시 사진을 선택하세요.</p><video muted playsinline hidden></video><canvas id="live-boxes" hidden></canvas><img id="overlay" hidden alt="원본 모델이 탐지 박스를 그린 화면"></div>
+<div class="controls"><button class="primary" id="camera">실시간 카메라</button><button id="stop" hidden>카메라 종료</button><button id="photo">사진 선택</button><input id="file" type="file" accept="image/*" hidden></div><p id="hint" class="hint" role="status"></p></div>
+<aside class="readout"><label for="ensemble">탐지 모델</label>
+<select id="ensemble"><option value="loose-helmet" selected>손에 든 안전모까지 탐지</option><option value="original">기존 모델</option><option value="ensemble">기존 + PPE YOLO11n</option><option value="helmet-26">안전모 전용 YOLO26s 결합</option><option value="helmet-trial">안전모 두 모델 일치</option></select>
+<p class="webcam-note">같은 사진이나 카메라 장면에서 모델별 안전모 박스를 비교하세요.</p><h2>화면에 표시된 객체</h2>
+<dl class="environment"><dt><i class="mark person-mark"></i>사람</dt><dd id="person">—</dd></dl>
+<dl class="environment"><dt><i class="mark helmet-mark"></i>안전모</dt><dd id="helmet">—</dd></dl>
+<dl class="environment"><dt><i class="mark vest-mark"></i>안전조끼</dt><dd id="vest">—</dd></dl>
+<p class="webcam-note">PC 기본 모드에서는 사람과 조끼 박스를 안전모와 별도로 갱신합니다. 약하게 검출된 조끼는 두 모델의 위치가 일치하는지 확인합니다. 사진은 한 장의 결과입니다.</p></aside></section>
+<section class="samples"><h2>사진으로 시험</h2><div class="sample-buttons"><button data-sample="wearing">보호구가 보이는 사진</button><button data-sample="warning">사람이 보이는 사진</button></div></section></main></body></html>
